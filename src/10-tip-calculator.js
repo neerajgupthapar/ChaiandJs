@@ -30,5 +30,48 @@
  * @returns {{ tipPercentage: number, tipAmount: number, totalAmount: number } | null}
  */
 export function calculateTip(billAmount, serviceRating) {
-  // Your code here
+
+    // Step 1: Validate inputs
+    if (billAmount <= 0 || !Number.isInteger(serviceRating) ||
+        serviceRating < 1 || serviceRating > 5) {
+        return null;
+    }
+
+    // Step 2: Determine tip percentage
+    let tipPercentage;
+
+    switch (serviceRating) {
+        case 1:
+            tipPercentage = 5;
+            break;
+
+        case 2:
+            tipPercentage = 10;
+            break;
+
+        case 3:
+            tipPercentage = 15;
+            break;
+
+        case 4:
+            tipPercentage = 20;
+            break;
+
+        case 5:
+            tipPercentage = 25;
+            break;
+    }
+
+    // Step 3: Calculate tip
+    let tipAmount = billAmount * (tipPercentage / 100);
+
+    // Step 4: Calculate total
+    let totalAmount = billAmount + tipAmount;
+
+    // Step 5: Return object
+    return {
+        tipPercentage: tipPercentage,
+        tipAmount: Number(tipAmount.toFixed(2)),
+        totalAmount: Number(totalAmount.toFixed(2))
+    };
 }
