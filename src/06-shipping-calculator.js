@@ -29,5 +29,42 @@
  * @returns {number} Shipping cost, 0 for free shipping, or -1 for invalid input
  */
 export function calculateShipping(weight, country, orderTotal) {
-  // Your code here
+
+    // Step 1: Validate inputs
+    if (weight <= 0 || orderTotal < 0) {
+        return -1;
+    }
+
+    // Step 2: Check free shipping
+    if (country === "US" && orderTotal > 50) {
+        return 0;
+    } else if (country !== "US" && orderTotal > 100) {
+        return 0;
+    }
+
+    // Step 3: Domestic shipping
+    if (country === "US") {
+
+        if (weight <= 1) {
+            return 5;
+        } else if (weight <= 5) {
+            return 10;
+        } else {
+            return 15;
+        }
+
+    } 
+
+    // Step 4: International shipping
+    else {
+
+        if (weight <= 1) {
+            return 15;
+        } else if (weight <= 5) {
+            return 25;
+        } else {
+            return 40;
+        }
+    }
+
 }
