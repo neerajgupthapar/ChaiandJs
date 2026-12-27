@@ -31,5 +31,50 @@
  * @returns {number} Total price or -1 for invalid input
  */
 export function calculateCoffeePrice(size, type, extras = {}) {
-  // Your code here
+
+    // Step 1: Validate size
+    if (size !== "small" && size !== "medium" && size !== "large") {
+        return -1;
+    }
+
+    // Step 2: Validate coffee type
+    if (type !== "regular" && type !== "latte" &&
+        type !== "cappuccino" && type !== "mocha") {
+        return -1;
+    }
+
+    // Step 3: Calculate base price
+    let price;
+
+    if (size === "small") {
+        price = 3;
+    } else if (size === "medium") {
+        price = 4;
+    } else {
+        price = 5;
+    }
+
+    // Step 4: Add coffee type price
+    if (type === "regular") {
+        price += 0;
+    } else if (type === "latte") {
+        price += 1;
+    } else if (type === "cappuccino") {
+        price += 1.50;
+    } else {
+        price += 2;
+    }
+
+    // Step 5: Add optional extras
+    if (extras.whippedCream === true) {
+        price += 0.50;
+    }
+
+    if (extras.extraShot === true) {
+        price += 0.75;
+    }
+
+    // Step 6: Round to 2 decimal places
+    return Number(price.toFixed(2));
+
 }
