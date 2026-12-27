@@ -26,5 +26,27 @@
  * @returns {number} Total tax amount owed
  */
 export function calculateTax(income) {
-  // Your code here
+
+    // Step 1: Check invalid income
+    if (income <= 0) {
+        return 0;
+    }
+
+    let tax = 0;
+
+    // Step 2: Income above $70,000
+    if (income > 70000) {
+        tax = 2000 + 8000 + (income - 70000) * 0.30;
+
+    // Step 3: Income between $30,001 and $70,000
+    } else if (income > 30000) {
+        tax = 2000 + (income - 30000) * 0.20;
+
+    // Step 4: Income between $10,001 and $30,000
+    } else if (income > 10000) {
+        tax = (income - 10000) * 0.10;
+    }
+
+    // Step 5: Return total tax
+    return tax;
 }
